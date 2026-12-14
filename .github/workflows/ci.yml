@@ -22,3 +22,16 @@ jobs:
         run: cmake --build build --config Release
       - name: 시험
         run: ctest --test-dir build -C Release --output-on-failure
+  curl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: libcurl 설치
+        run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+      - name: libcurl 전송 포함 빌드와 설치 확인
+        run: |
+          cmake -S . -B build -DAPICK_WITH_CURL=ON -DAPICK_BUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-Wall -Wextra"
+          cmake --build build
+          ctest --test-dir build --output-on-failure
+          cmake --install build --prefix "$PWD/prefix"
+          ls prefix/lib/cmake/apick
