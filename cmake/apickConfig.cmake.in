@@ -1,0 +1,9 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+if(@CURL_FOUND@)
+	find_dependency(CURL)
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/apickTargets.cmake")
+check_required_components(apick)

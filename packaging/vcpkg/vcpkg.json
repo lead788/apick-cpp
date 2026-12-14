@@ -1,0 +1,13 @@
+{
+  "name": "apick",
+  "version": "1.0.0",
+  "description": "APICK Korean data and AI REST API client for C++17 (libcurl transport).",
+  "homepage": "https://apick.app",
+  "license": "MIT",
+  "supports": "!uwp",
+  "dependencies": [
+    "curl",
+    { "name": "vcpkg-cmake", "host": true },
+    { "name": "vcpkg-cmake-config", "host": true }
+  ]
+}
