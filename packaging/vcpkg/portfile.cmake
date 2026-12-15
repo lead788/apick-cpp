@@ -1,10 +1,9 @@
-# vcpkg 포트 초안. 정식 PR 전에 REF 의 태그와 SHA512 를 실제 값으로 채운다
-# (vcpkg_from_github 에 SHA512 0 을 넣고 한 번 실행하면 실제 해시가 출력된다).
+# apick 오버레이 포트. v1.0.1 릴리스 압축 파일의 SHA512 로 원본을 검증한다.
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO lead788/apick-cpp
     REF "v${VERSION}"
-    SHA512 0
+    SHA512 e3a7c40b40478ac00de45a23ab6345d9cbe78bbbca6a92cde51cc0445b7f6f79e265ef66947aa115da75459f929b04d4c636b41b95be93e371d68fd031378d2c
     HEAD_REF main
 )
 

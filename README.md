@@ -29,9 +29,20 @@ find_package(apick CONFIG REQUIRED)
 target_link_libraries(app PRIVATE apick::apick)
 ```
 
-### vcpkg / Conan
+### vcpkg (오버레이 포트)
 
-`packaging/vcpkg`(포트 초안), `packaging/conan`(Conan 2 레시피)을 참고하세요. 레지스트리에 올라가면 `vcpkg install apick`, `conan install --requires=apick/1.0.0` 로 쓸 수 있습니다. / Port and recipe drafts are in `packaging/`.
+아직 vcpkg 공식 레지스트리에는 없습니다. 이 저장소의 `packaging/vcpkg` 를 오버레이 포트로 쓰면 됩니다. / Not in the official vcpkg registry yet; use the overlay port in this repo.
+
+```sh
+git clone https://github.com/lead788/apick-cpp.git
+vcpkg install apick --overlay-ports=apick-cpp/packaging/vcpkg
+```
+
+매니페스트 모드에서는 `vcpkg-configuration.json` 의 `"overlay-ports": ["apick-cpp/packaging/vcpkg"]` 로 같은 경로를 지정하세요. 설치 후에는 위 `find_package(apick CONFIG REQUIRED)` 로 연결합니다. 포트는 `v1.0.1` 릴리스 압축 파일의 SHA512 로 검증합니다. / The port verifies the v1.0.1 release archive by SHA512.
+
+### Conan
+
+`packaging/conan` 에 Conan 2 레시피 초안이 있습니다. 공식 Conan Center 에는 아직 없고, 이 레시피는 아직 직접 빌드해 확인하지 않았으니 참고용으로만 쓰세요. / A Conan 2 recipe draft is in `packaging/conan`; it is not on Conan Center and has not been build-tested yet.
 
 요구 사항: C++17, CMake 3.16+, libcurl(기본 HTTP 전송). libcurl 없이 쓰려면 `-DAPICK_WITH_CURL=OFF` 로 빌드하고 `apick::Transport` 를 직접 구현해 넘깁니다.
 
