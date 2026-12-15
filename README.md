@@ -1,8 +1,8 @@
 # apick-cpp
 
-에이픽(APICK) RESTful API를 C++17에서 호출하는 클라이언트입니다. 사업자·부동산·웹 데이터·문서 변환·OCR 등 220개 서비스를 메서드 호출로 쓸 수 있습니다.
+에이픽(APICK) RESTful API를 C++17에서 호출하는 클라이언트입니다. 사업자·부동산·웹 데이터·문서 변환·OCR 등 217개 서비스를 메서드 호출로 쓸 수 있습니다.
 
-A C++17 client for the [APICK](https://apick.app) REST API: 220 services for Korean business, real-estate, web data, document and OCR use cases.
+A C++17 client for the [APICK](https://apick.app) REST API: 217 services for Korean business, real-estate, web data, document and OCR use cases.
 
 - 인증키는 [apick.app](https://apick.app) 에서 발급합니다. / Get an API key at apick.app.
 - 서비스 목록과 요청·응답 필드는 [개발가이드](https://apick.app/dev_guide)를 보세요. / See the developer guide for fields.

@@ -177,11 +177,8 @@ inline constexpr ServiceDef requestFinancialStatementCert{"requestFinancialState
 inline constexpr ServiceDef requestClosureCert{"requestClosureCert", "/rest/req_closure_cert", "POST", BodyKind::Form, OutputKind::Json, 60000, nullptr};
 inline constexpr ServiceDef requestResidentRegistration{"requestResidentRegistration", "/rest/req_resident_registration", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestResidentRegistrationCho{"requestResidentRegistrationCho", "/rest/req_resident_registration_cho", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
-inline constexpr ServiceDef requestGov24Bundle{"requestGov24Bundle", "/rest/req_gov24_bundle", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestVehicleRegisterDoc{"requestVehicleRegisterDoc", "/rest/req_vehicle_register_doc", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestNpsBundle{"requestNpsBundle", "/rest/req_nps_bundle", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
-inline constexpr ServiceDef requestHometaxBundle{"requestHometaxBundle", "/rest/req_hometax_bundle", "POST", BodyKind::Form, OutputKind::Json, 60000, nullptr};
-inline constexpr ServiceDef requestHometaxBizBundle{"requestHometaxBizBundle", "/rest/req_hometax_biz_bundle", "POST", BodyKind::Form, OutputKind::Json, 60000, nullptr};
 inline constexpr ServiceDef requestEfineLicenseInfo{"requestEfineLicenseInfo", "/rest/req_efine_license_info", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestEfinePenaltyPoints{"requestEfinePenaltyPoints", "/rest/req_efine_penalty_points", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestEfineLicenseSuspension{"requestEfineLicenseSuspension", "/rest/req_efine_license_suspension", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
@@ -399,11 +396,8 @@ inline constexpr const ServiceDef* kAll[] = {
 	&requestClosureCert,
 	&requestResidentRegistration,
 	&requestResidentRegistrationCho,
-	&requestGov24Bundle,
 	&requestVehicleRegisterDoc,
 	&requestNpsBundle,
-	&requestHometaxBundle,
-	&requestHometaxBizBundle,
 	&requestEfineLicenseInfo,
 	&requestEfinePenaltyPoints,
 	&requestEfineLicenseSuspension,
@@ -461,7 +455,7 @@ inline constexpr const ServiceDef* kAll[] = {
 	&jinaReaderPost,
 	&jinaDeepSearch
 };
-inline constexpr std::size_t kCount = 220;
+inline constexpr std::size_t kCount = 217;
 
 }  // namespace services
 }  // namespace apick

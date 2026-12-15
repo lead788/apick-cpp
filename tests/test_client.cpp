@@ -62,7 +62,7 @@ static const ServiceDef* find_service(const std::function<bool(const ServiceDef&
 
 int main() {
 	// 서비스 목록
-	CHECK(services::kCount == 220);
+	CHECK(services::kCount == 217);
 	std::set<std::string> names;
 	for (const ServiceDef* s : services::kAll) names.insert(s->name);
 	CHECK(names.size() == services::kCount);
