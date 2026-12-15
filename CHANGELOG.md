@@ -1,5 +1,9 @@
 # 변경 이력 / Changelog
 
+## 1.0.1
+
+- 기관 약어가 든 묶음 호출 3개를 서비스 목록에서 뺐다(217개). / Removed three bundle calls (217 services).
+
 ## 1.0.0
 
 - 최초 공개. 에이픽 RESTful API 217개 서비스를 호출하는 C++17 클라이언트 / First release: C++17 client for 217 APICK REST services.

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(apick VERSION 1.0.0 LANGUAGES CXX DESCRIPTION "APICK Korean data and AI REST API client for C++")
+project(apick VERSION 1.0.1 LANGUAGES CXX DESCRIPTION "APICK Korean data and AI REST API client for C++")
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

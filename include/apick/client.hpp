@@ -15,7 +15,7 @@
 
 namespace apick {
 
-constexpr const char* kVersion = "1.0.0";
+constexpr const char* kVersion = "1.0.1";
 constexpr const char* kDefaultBaseUrl = "https://apick.app";
 
 // 요청 본문. JSON 서비스에는 Body::json(), 폼 서비스에는 Body::form() 을 쓴다.

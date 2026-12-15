@@ -1,6 +1,6 @@
 {
   "name": "apick",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "APICK Korean data and AI REST API client for C++17 (libcurl transport).",
   "homepage": "https://apick.app",
   "license": "MIT",

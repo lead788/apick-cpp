@@ -13,7 +13,7 @@ A C++17 client for the [APICK](https://apick.app) REST API: 217 services for Kor
 
 ```cmake
 include(FetchContent)
-FetchContent_Declare(apick GIT_REPOSITORY https://github.com/lead788/apick-cpp.git GIT_TAG v1.0.0)
+FetchContent_Declare(apick GIT_REPOSITORY https://github.com/lead788/apick-cpp.git GIT_TAG v1.0.1)
 FetchContent_MakeAvailable(apick)
 target_link_libraries(app PRIVATE apick::apick)
 ```

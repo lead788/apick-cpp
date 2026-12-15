@@ -6,7 +6,7 @@ import os
 
 class ApickConan(ConanFile):
     name = "apick"
-    version = "1.0.0"
+    version = "1.0.1"
     license = "MIT"
     url = "https://github.com/lead788/apick-cpp"
     homepage = "https://apick.app"
