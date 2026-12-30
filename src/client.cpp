@@ -263,7 +263,7 @@ Response Client::call(const ServiceDef& service, const Body& body) const {
 	request.method = service.method;
 	request.url = base_url_ + service.endpoint;
 	request.headers["Authorization"] = "Bearer " + api_key_;
-	request.headers["Accept"] = service.output == OutputKind::Binary ? "*/*" : "application/json";
+	request.headers["Accept"] = service.output == OutputKind::Json ? "application/json" : "*/*";
 	request.headers["User-Agent"] = std::string("apick-cpp/") + kVersion;
 	if (!is_get && !body.idempotency().empty()) request.headers["X-Idempotency-Key"] = body.idempotency();
 
@@ -301,7 +301,7 @@ Response Client::call(const ServiceDef& service, const Body& body) const {
 	response.headers = raw.headers;
 	response.content_type = content_type.substr(0, content_type.find(';'));
 
-	if (service.output == OutputKind::Binary && !is_json && ok) {
+	if (service.output != OutputKind::Json && !is_json && ok) {
 		response.binary = true;
 		response.body = raw.body;
 		response.filename = parse_filename(header(raw.headers, "content-disposition"), service.filename);

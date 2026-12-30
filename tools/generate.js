@@ -19,9 +19,9 @@ for (const s of services) {
 	seen.add(s.method_name);
 }
 const q = (v) => JSON.stringify(v);
-let hpp = '// 자동 생성 파일입니다. tools/generate.js 로 다시 만드세요. 직접 고치지 마세요.\n#pragma once\n#include <cstddef>\n\nnamespace apick {\n\nenum class BodyKind { Json, Form };\nenum class OutputKind { Json, Binary };\n\nstruct ServiceDef {\n\tconst char* name;\n\tconst char* endpoint;\n\tconst char* method;\n\tBodyKind body;\n\tOutputKind output;\n\tlong timeout_ms;\n\tconst char* filename;\n};\n\nnamespace services {\n';
+let hpp = '// 자동 생성 파일입니다. tools/generate.js 로 다시 만드세요. 직접 고치지 마세요.\n#pragma once\n#include <cstddef>\n\nnamespace apick {\n\nenum class BodyKind { Json, Form };\nenum class OutputKind { Json, Binary, Auto };\n\nstruct ServiceDef {\n\tconst char* name;\n\tconst char* endpoint;\n\tconst char* method;\n\tBodyKind body;\n\tOutputKind output;\n\tlong timeout_ms;\n\tconst char* filename;\n};\n\nnamespace services {\n';
 for (const s of services) {
-	hpp += `inline constexpr ServiceDef ${s.name}{${q(s.name)}, ${q(s.endpoint)}, ${q(s.method)}, BodyKind::${s.json ? 'Json' : 'Form'}, OutputKind::${s.output === 'binary' ? 'Binary' : 'Json'}, ${s.timeoutMs || 0}, ${s.filename ? q(s.filename) : 'nullptr'}};\n`;
+	hpp += `inline constexpr ServiceDef ${s.name}{${q(s.name)}, ${q(s.endpoint)}, ${q(s.method)}, BodyKind::${s.json ? 'Json' : 'Form'}, OutputKind::${s.output === 'binary' ? 'Binary' : s.output === 'auto' ? 'Auto' : 'Json'}, ${s.timeoutMs || 0}, ${s.filename ? q(s.filename) : 'nullptr'}};\n`;
 }
 hpp += '\ninline constexpr const ServiceDef* kAll[] = {\n' + services.map((s) => `\t&${s.name}`).join(',\n') + '\n};\ninline constexpr std::size_t kCount = ' + services.length + ';\n\n}  // namespace services\n}  // namespace apick\n';
 fs.writeFileSync(path.join(root, 'include', 'apick', 'services.hpp'), hpp);
