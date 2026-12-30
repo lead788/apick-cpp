@@ -1,9 +1,9 @@
-# apick 오버레이 포트. v1.0.1 릴리스 압축 파일의 SHA512 로 원본을 검증한다.
+# apick 오버레이 포트. v1.1.0 릴리스 압축 파일의 SHA512 로 원본을 검증한다.
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO lead788/apick-cpp
     REF "v${VERSION}"
-    SHA512 e3a7c40b40478ac00de45a23ab6345d9cbe78bbbca6a92cde51cc0445b7f6f79e265ef66947aa115da75459f929b04d4c636b41b95be93e371d68fd031378d2c
+    SHA512 171604d58cbd24192364f5458b3b7e2f6fe7c9a7c05790ceeeff3be6f8c4d2e52fc2c691f6296f9277f7ca6d1e7019c3b91c55829b88b14c783cda6e2d5ed0ae
     HEAD_REF main
 )
 
