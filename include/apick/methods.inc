@@ -727,3 +727,5 @@ Response llm_models(const Body& body = Body()) const { return call(services::llm
 Response llm_chat(const Body& body = Body()) const { return call(services::llmChat, body); }
 Response llm_sessions(const Body& body = Body()) const { return call(services::llmSessions, body); }
 Response text_pronunciation(const Body& body = Body()) const { return call(services::textPronunciation, body); }
+Response image_batch_status(const Body& body = Body()) const { return call(services::imageBatchStatus, body); }
+Response image_batch_result(const Body& body = Body()) const { return call(services::imageBatchResult, body); }

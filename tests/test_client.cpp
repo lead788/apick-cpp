@@ -62,7 +62,7 @@ static const ServiceDef* find_service(const std::function<bool(const ServiceDef&
 
 int main() {
 	// 서비스 목록
-	CHECK(services::kCount == 728);
+	CHECK(services::kCount == 730);
 	std::set<std::string> names;
 	for (const ServiceDef* s : services::kAll) names.insert(s->name);
 	CHECK(names.size() == services::kCount);
@@ -143,7 +143,7 @@ int main() {
 
 	// GET 서비스: 쿼리 문자열
 	{
-		const ServiceDef* get = find_service([](const ServiceDef& s) { return std::string(s.method) == "GET" && s.output == OutputKind::Json; });
+		const ServiceDef* get = find_service([](const ServiceDef& s) { return std::string(s.method) == "GET" && s.output == OutputKind::Json && std::string(s.endpoint).find('{') == std::string::npos; });
 		CHECK(get != nullptr);
 		auto mock = std::make_shared<Mock>();
 		mock->handler = [](const HttpRequest&) { return json_response(200, R"({"data":{},"api":{"success":true}})"); };

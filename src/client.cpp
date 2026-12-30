@@ -261,7 +261,25 @@ Response Client::call(const ServiceDef& service, const Body& body) const {
 
 	HttpRequest request;
 	request.method = service.method;
-	request.url = base_url_ + service.endpoint;
+	std::string endpoint = service.endpoint;
+	std::vector<Field> query_fields = body.fields();
+	for (std::size_t open = endpoint.find('{'); open != std::string::npos; open = endpoint.find('{')) {
+		const std::size_t close = endpoint.find('}', open);
+		if (close == std::string::npos) break;
+		const std::string name = endpoint.substr(open + 1, close - open - 1);
+		std::string value;
+		for (auto it = query_fields.begin(); it != query_fields.end(); ++it) {
+			if (it->name == name) {
+				value = it->value;
+				query_fields.erase(it);
+				break;
+			}
+		}
+		const bool plain = !value.empty() && value.size() <= 128 && value.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-") == std::string::npos;
+		if (!plain) throw std::invalid_argument(name + " is required and must be a plain identifier.");
+		endpoint.replace(open, close - open + 1, value);
+	}
+	request.url = base_url_ + endpoint;
 	request.headers["Authorization"] = "Bearer " + api_key_;
 	request.headers["Accept"] = service.output == OutputKind::Json ? "application/json" : "*/*";
 	request.headers["User-Agent"] = std::string("apick-cpp/") + kVersion;
@@ -269,7 +287,7 @@ Response Client::call(const ServiceDef& service, const Body& body) const {
 
 	if (is_get) {
 		if (body.kind() == Body::Kind::Json) throw std::invalid_argument(std::string(service.name) + " takes query fields (Body::form).");
-		request.url += query_string(body.fields());
+		request.url += query_string(query_fields);
 	} else if (service.body == BodyKind::Json) {
 		if (body.kind() == Body::Kind::Form) throw std::invalid_argument(std::string(service.name) + " expects a JSON body (Body::json).");
 		request.headers["Content-Type"] = "application/json";

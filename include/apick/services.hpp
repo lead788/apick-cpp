@@ -63,8 +63,8 @@ inline constexpr ServiceDef courtAuctionChanges{"courtAuctionChanges", "/rest/co
 inline constexpr ServiceDef courtAuctionPhotos{"courtAuctionPhotos", "/rest/court_auction_photos", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
 inline constexpr ServiceDef courtAuctionDocs{"courtAuctionDocs", "/rest/court_auction_docs", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
 inline constexpr ServiceDef courtAuctionDocsStatus{"courtAuctionDocsStatus", "/rest/court_auction_docs/status", "POST", BodyKind::Form, OutputKind::Json, 20000, nullptr};
-inline constexpr ServiceDef courtAuctionJob{"courtAuctionJob", "/rest/court_auction_jobs", "GET", BodyKind::Form, OutputKind::Json, 20000, nullptr};
-inline constexpr ServiceDef courtAuctionJobFile{"courtAuctionJobFile", "/rest/court_auction_jobs", "GET", BodyKind::Form, OutputKind::Binary, 120000, "court_auction_file"};
+inline constexpr ServiceDef courtAuctionJob{"courtAuctionJob", "/rest/court_auction_jobs/{jobId}", "GET", BodyKind::Form, OutputKind::Json, 20000, nullptr};
+inline constexpr ServiceDef courtAuctionJobFile{"courtAuctionJobFile", "/rest/court_auction_jobs/{jobId}/file", "GET", BodyKind::Form, OutputKind::Binary, 120000, "court_auction_file"};
 inline constexpr ServiceDef bidNotice{"bidNotice", "/rest/bid_notice", "POST", BodyKind::Form, OutputKind::Json, 45000, nullptr};
 inline constexpr ServiceDef bidAward{"bidAward", "/rest/bid_award", "POST", BodyKind::Form, OutputKind::Json, 45000, nullptr};
 inline constexpr ServiceDef dartDisclosure{"dartDisclosure", "/rest/dart_disclosure", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
@@ -746,6 +746,8 @@ inline constexpr ServiceDef llmModels{"llmModels", "/rest/llm/models", "POST", B
 inline constexpr ServiceDef llmChat{"llmChat", "/rest/llm/chat", "POST", BodyKind::Form, OutputKind::Json, 620000, nullptr};
 inline constexpr ServiceDef llmSessions{"llmSessions", "/rest/llm/sessions/create", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef textPronunciation{"textPronunciation", "/rest/llm/text_pronunciation", "POST", BodyKind::Form, OutputKind::Json, 140000, nullptr};
+inline constexpr ServiceDef imageBatchStatus{"imageBatchStatus", "/rest/image-generation/jobs/{job_id}", "GET", BodyKind::Form, OutputKind::Json, 35000, nullptr};
+inline constexpr ServiceDef imageBatchResult{"imageBatchResult", "/rest/image-generation/jobs/{job_id}/images/{index}", "GET", BodyKind::Form, OutputKind::Auto, 35000, "image_batch_result"};
 
 inline constexpr const ServiceDef* kAll[] = {
 	&businessDetails,
@@ -1475,9 +1477,11 @@ inline constexpr const ServiceDef* kAll[] = {
 	&llmModels,
 	&llmChat,
 	&llmSessions,
-	&textPronunciation
+	&textPronunciation,
+	&imageBatchStatus,
+	&imageBatchResult
 };
-inline constexpr std::size_t kCount = 728;
+inline constexpr std::size_t kCount = 730;
 
 }  // namespace services
 }  // namespace apick
