@@ -13,7 +13,7 @@ A C++17 client for the [APICK](https://apick.app) REST API: 730 services for Kor
 
 ```cmake
 include(FetchContent)
-FetchContent_Declare(apick GIT_REPOSITORY https://github.com/lead788/apick-cpp.git GIT_TAG v1.1.0)
+FetchContent_Declare(apick GIT_REPOSITORY https://github.com/lead788/apick-cpp.git GIT_TAG v1.1.1)
 FetchContent_MakeAvailable(apick)
 target_link_libraries(app PRIVATE apick::apick)
 ```
@@ -38,7 +38,7 @@ git clone https://github.com/lead788/apick-cpp.git
 vcpkg install apick --overlay-ports=apick-cpp/packaging/vcpkg
 ```
 
-매니페스트 모드에서는 `vcpkg-configuration.json` 의 `"overlay-ports": ["apick-cpp/packaging/vcpkg"]` 로 같은 경로를 지정하세요. 설치 후에는 위 `find_package(apick CONFIG REQUIRED)` 로 연결합니다. 포트는 `v1.1.0` 릴리스 압축 파일의 SHA512 로 검증합니다. / The port verifies the v1.1.0 release archive by SHA512.
+매니페스트 모드에서는 `vcpkg-configuration.json` 의 `"overlay-ports": ["apick-cpp/packaging/vcpkg"]` 로 같은 경로를 지정하세요. 설치 후에는 위 `find_package(apick CONFIG REQUIRED)` 로 연결합니다. 포트는 `v1.1.1` 릴리스 압축 파일의 SHA512 로 검증합니다. / The port verifies the v1.1.1 release archive by SHA512.
 
 ### Conan
 
