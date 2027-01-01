@@ -1,8 +1,8 @@
 # apick-cpp
 
-에이픽(APICK) RESTful API를 C++17에서 호출하는 클라이언트입니다. 사업자·부동산·웹 데이터·문서 변환·OCR 등 730개 서비스를 메서드 호출로 쓸 수 있습니다.
+에이픽(APICK) RESTful API를 C++17에서 호출하는 클라이언트입니다. 사업자·부동산·웹 데이터·문서 변환·OCR 등 756개 서비스를 메서드 호출로 쓸 수 있습니다.
 
-A C++17 client for the [APICK](https://apick.app) REST API: 730 services for Korean business, real-estate, web data, document and OCR use cases.
+A C++17 client for the [APICK](https://apick.app) REST API: 756 services for Korean business, real-estate, web data, document and OCR use cases.
 
 - 인증키는 [apick.app](https://apick.app) 에서 발급합니다. / Get an API key at apick.app.
 - 서비스 목록과 요청·응답 필드는 [개발가이드](https://apick.app/dev_guide)를 보세요. / See the developer guide for fields.
@@ -13,7 +13,7 @@ A C++17 client for the [APICK](https://apick.app) REST API: 730 services for Kor
 
 ```cmake
 include(FetchContent)
-FetchContent_Declare(apick GIT_REPOSITORY https://github.com/lead788/apick-cpp.git GIT_TAG v1.1.1)
+FetchContent_Declare(apick GIT_REPOSITORY https://github.com/lead788/apick-cpp.git GIT_TAG v1.1.2)
 FetchContent_MakeAvailable(apick)
 target_link_libraries(app PRIVATE apick::apick)
 ```
@@ -38,7 +38,7 @@ git clone https://github.com/lead788/apick-cpp.git
 vcpkg install apick --overlay-ports=apick-cpp/packaging/vcpkg
 ```
 
-매니페스트 모드에서는 `vcpkg-configuration.json` 의 `"overlay-ports": ["apick-cpp/packaging/vcpkg"]` 로 같은 경로를 지정하세요. 설치 후에는 위 `find_package(apick CONFIG REQUIRED)` 로 연결합니다. 포트는 `v1.1.1` 릴리스 압축 파일의 SHA512 로 검증합니다. / The port verifies the v1.1.1 release archive by SHA512.
+매니페스트 모드에서는 `vcpkg-configuration.json` 의 `"overlay-ports": ["apick-cpp/packaging/vcpkg"]` 로 같은 경로를 지정하세요. 설치 후에는 위 `find_package(apick CONFIG REQUIRED)` 로 연결합니다. 포트는 `v1.1.2` 릴리스 압축 파일의 SHA512 로 검증합니다. / The port verifies the v1.1.2 release archive by SHA512.
 
 ### Conan
 

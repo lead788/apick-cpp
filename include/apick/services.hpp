@@ -63,6 +63,8 @@ inline constexpr ServiceDef courtAuctionChanges{"courtAuctionChanges", "/rest/co
 inline constexpr ServiceDef courtAuctionPhotos{"courtAuctionPhotos", "/rest/court_auction_photos", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
 inline constexpr ServiceDef courtAuctionDocs{"courtAuctionDocs", "/rest/court_auction_docs", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
 inline constexpr ServiceDef courtAuctionDocsStatus{"courtAuctionDocsStatus", "/rest/court_auction_docs/status", "POST", BodyKind::Form, OutputKind::Json, 20000, nullptr};
+inline constexpr ServiceDef courtAuctionAppraisal{"courtAuctionAppraisal", "/rest/court_auction_appraisal", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
+inline constexpr ServiceDef courtAuctionAppraisalStatus{"courtAuctionAppraisalStatus", "/rest/court_auction_appraisal/status", "POST", BodyKind::Form, OutputKind::Json, 20000, nullptr};
 inline constexpr ServiceDef courtAuctionJob{"courtAuctionJob", "/rest/court_auction_jobs/{jobId}", "GET", BodyKind::Form, OutputKind::Json, 20000, nullptr};
 inline constexpr ServiceDef courtAuctionJobFile{"courtAuctionJobFile", "/rest/court_auction_jobs/{jobId}/file", "GET", BodyKind::Form, OutputKind::Binary, 120000, "court_auction_file"};
 inline constexpr ServiceDef bidNotice{"bidNotice", "/rest/bid_notice", "POST", BodyKind::Form, OutputKind::Json, 45000, nullptr};
@@ -73,6 +75,7 @@ inline constexpr ServiceDef dartFinancials{"dartFinancials", "/rest/dart_financi
 inline constexpr ServiceDef rtmsTrade{"rtmsTrade", "/rest/rtms_trade", "POST", BodyKind::Form, OutputKind::Json, 45000, nullptr};
 inline constexpr ServiceDef rtmsRent{"rtmsRent", "/rest/rtms_rent", "POST", BodyKind::Form, OutputKind::Json, 45000, nullptr};
 inline constexpr ServiceDef registryDocVerify{"registryDocVerify", "/rest/registry_doc_verify", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
+inline constexpr ServiceDef registryPdfParse{"registryPdfParse", "/rest/registry_pdf_parse", "POST", BodyKind::Form, OutputKind::Json, 65000, nullptr};
 inline constexpr ServiceDef corpFinance{"corpFinance", "/rest/corp_finance", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef buildingRegister{"buildingRegister", "/rest/bldrgst", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef appReviews{"appReviews", "/rest/app_reviews", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
@@ -80,6 +83,22 @@ inline constexpr ServiceDef vehicleEmission{"vehicleEmission", "/rest/vehicle_em
 inline constexpr ServiceDef exchangeRate{"exchangeRate", "/rest/exchange_rate", "POST", BodyKind::Form, OutputKind::Json, 25000, nullptr};
 inline constexpr ServiceDef vehicleRecall{"vehicleRecall", "/rest/vehicle_recall", "POST", BodyKind::Form, OutputKind::Json, 45000, nullptr};
 inline constexpr ServiceDef hipassUnpaid{"hipassUnpaid", "/rest/hipass_unpaid", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
+inline constexpr ServiceDef buildingUseCheck{"buildingUseCheck", "/rest/building_use_check", "POST", BodyKind::Form, OutputKind::Json, 40000, nullptr};
+inline constexpr ServiceDef registryOwnerMatch{"registryOwnerMatch", "/rest/registry_owner_match", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
+inline constexpr ServiceDef registrySecuredRights{"registrySecuredRights", "/rest/registry_secured_rights", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
+inline constexpr ServiceDef registryRestrictions{"registryRestrictions", "/rest/registry_restrictions", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
+inline constexpr ServiceDef jeonseRegistryCheck{"jeonseRegistryCheck", "/rest/pkg_jeonse_registry_check", "POST", BodyKind::Form, OutputKind::Json, 45000, nullptr};
+inline constexpr ServiceDef debarredCheck{"debarredCheck", "/rest/debarred_check", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
+inline constexpr ServiceDef vehicleFloodCheck{"vehicleFloodCheck", "/rest/vehicle_flood_check", "POST", BodyKind::Form, OutputKind::Json, 45000, nullptr};
+inline constexpr ServiceDef vehicleRecallCheck{"vehicleRecallCheck", "/rest/vehicle_recall_check", "POST", BodyKind::Form, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef usedCarCheck{"usedCarCheck", "/rest/pkg_used_car_check", "POST", BodyKind::Form, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef registryTrustCheck{"registryTrustCheck", "/rest/registry_trust_check", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
+inline constexpr ServiceDef registrySharedOwnership{"registrySharedOwnership", "/rest/registry_shared_ownership", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
+inline constexpr ServiceDef buildingAgeCheck{"buildingAgeCheck", "/rest/building_age_check", "POST", BodyKind::Form, OutputKind::Json, 40000, nullptr};
+inline constexpr ServiceDef bizActiveCheck{"bizActiveCheck", "/rest/biz_active_check", "POST", BodyKind::Form, OutputKind::Json, 40000, nullptr};
+inline constexpr ServiceDef bizCeoMatch{"bizCeoMatch", "/rest/biz_ceo_match", "POST", BodyKind::Form, OutputKind::Json, 40000, nullptr};
+inline constexpr ServiceDef partnerOnboardingCheck{"partnerOnboardingCheck", "/rest/pkg_partner_onboarding", "POST", BodyKind::Form, OutputKind::Json, 45000, nullptr};
+inline constexpr ServiceDef saleRegistryCheck{"saleRegistryCheck", "/rest/pkg_sale_registry_check", "POST", BodyKind::Form, OutputKind::Json, 45000, nullptr};
 inline constexpr ServiceDef vehicleTaxCalc{"vehicleTaxCalc", "/rest/vehicle_tax_calc", "POST", BodyKind::Form, OutputKind::Json, 15000, nullptr};
 inline constexpr ServiceDef geoStandardize{"geoStandardize", "/rest/geo_standardize", "POST", BodyKind::Json, OutputKind::Json, 30000, nullptr};
 inline constexpr ServiceDef geoBatchGeocode{"geoBatchGeocode", "/rest/geo_batch_geocode", "POST", BodyKind::Json, OutputKind::Json, 35000, nullptr};
@@ -162,6 +181,7 @@ inline constexpr ServiceDef requestNpsMemberCert{"requestNpsMemberCert", "/rest/
 inline constexpr ServiceDef requestNpsPaidCert{"requestNpsPaidCert", "/rest/req_nps_paid_cert", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestNpsContributionUnpaidCert{"requestNpsContributionUnpaidCert", "/rest/req_nps_contribution_unpaid_cert", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestDrivingLicense{"requestDrivingLicense", "/rest/req_driving_license", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
+inline constexpr ServiceDef requestDrivingLicenseValid{"requestDrivingLicenseValid", "/rest/req_driving_license_valid", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestHealthCheckup{"requestHealthCheckup", "/rest/req_health_checkup", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestCashReceiptDeduction{"requestCashReceiptDeduction", "/rest/req_cash_receipt_deduction", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestTaxReturnHistory{"requestTaxReturnHistory", "/rest/req_tax_return_history", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
@@ -177,8 +197,11 @@ inline constexpr ServiceDef requestFinancialStatementCert{"requestFinancialState
 inline constexpr ServiceDef requestClosureCert{"requestClosureCert", "/rest/req_closure_cert", "POST", BodyKind::Form, OutputKind::Json, 60000, nullptr};
 inline constexpr ServiceDef requestResidentRegistration{"requestResidentRegistration", "/rest/req_resident_registration", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestResidentRegistrationCho{"requestResidentRegistrationCho", "/rest/req_resident_registration_cho", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
+inline constexpr ServiceDef requestGov24Bundle{"requestGov24Bundle", "/rest/req_gov24_bundle", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestVehicleRegisterDoc{"requestVehicleRegisterDoc", "/rest/req_vehicle_register_doc", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestNpsBundle{"requestNpsBundle", "/rest/req_nps_bundle", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
+inline constexpr ServiceDef requestHometaxBundle{"requestHometaxBundle", "/rest/req_hometax_bundle", "POST", BodyKind::Form, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef requestHometaxBizBundle{"requestHometaxBizBundle", "/rest/req_hometax_biz_bundle", "POST", BodyKind::Form, OutputKind::Json, 60000, nullptr};
 inline constexpr ServiceDef requestEfineLicenseInfo{"requestEfineLicenseInfo", "/rest/req_efine_license_info", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestEfinePenaltyPoints{"requestEfinePenaltyPoints", "/rest/req_efine_penalty_points", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestEfineLicenseSuspension{"requestEfineLicenseSuspension", "/rest/req_efine_license_suspension", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
@@ -235,26 +258,6 @@ inline constexpr ServiceDef firecrawlLlmstxt{"firecrawlLlmstxt", "/rest/v2/llmst
 inline constexpr ServiceDef firecrawlDeepResearch{"firecrawlDeepResearch", "/rest/v2/deep-research", "POST", BodyKind::Json, OutputKind::Json, 200000, nullptr};
 inline constexpr ServiceDef jinaReaderPost{"jinaReaderPost", "/rest/r", "POST", BodyKind::Json, OutputKind::Json, 90000, nullptr};
 inline constexpr ServiceDef jinaDeepSearch{"jinaDeepSearch", "/rest/deepsearch/v1/chat/completions", "POST", BodyKind::Json, OutputKind::Json, 200000, nullptr};
-inline constexpr ServiceDef courtAuctionAppraisal{"courtAuctionAppraisal", "/rest/court_auction_appraisal", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
-inline constexpr ServiceDef courtAuctionAppraisalStatus{"courtAuctionAppraisalStatus", "/rest/court_auction_appraisal/status", "POST", BodyKind::Form, OutputKind::Json, 20000, nullptr};
-inline constexpr ServiceDef registryPdfParse{"registryPdfParse", "/rest/registry_pdf_parse", "POST", BodyKind::Form, OutputKind::Json, 65000, nullptr};
-inline constexpr ServiceDef buildingUseCheck{"buildingUseCheck", "/rest/building_use_check", "POST", BodyKind::Form, OutputKind::Json, 40000, nullptr};
-inline constexpr ServiceDef registryOwnerMatch{"registryOwnerMatch", "/rest/registry_owner_match", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
-inline constexpr ServiceDef registrySecuredRights{"registrySecuredRights", "/rest/registry_secured_rights", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
-inline constexpr ServiceDef registryRestrictions{"registryRestrictions", "/rest/registry_restrictions", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
-inline constexpr ServiceDef jeonseRegistryCheck{"jeonseRegistryCheck", "/rest/pkg_jeonse_registry_check", "POST", BodyKind::Form, OutputKind::Json, 45000, nullptr};
-inline constexpr ServiceDef debarredCheck{"debarredCheck", "/rest/debarred_check", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
-inline constexpr ServiceDef vehicleFloodCheck{"vehicleFloodCheck", "/rest/vehicle_flood_check", "POST", BodyKind::Form, OutputKind::Json, 45000, nullptr};
-inline constexpr ServiceDef vehicleRecallCheck{"vehicleRecallCheck", "/rest/vehicle_recall_check", "POST", BodyKind::Form, OutputKind::Json, 60000, nullptr};
-inline constexpr ServiceDef usedCarCheck{"usedCarCheck", "/rest/pkg_used_car_check", "POST", BodyKind::Form, OutputKind::Json, 60000, nullptr};
-inline constexpr ServiceDef registryTrustCheck{"registryTrustCheck", "/rest/registry_trust_check", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
-inline constexpr ServiceDef registrySharedOwnership{"registrySharedOwnership", "/rest/registry_shared_ownership", "POST", BodyKind::Form, OutputKind::Json, 30000, nullptr};
-inline constexpr ServiceDef buildingAgeCheck{"buildingAgeCheck", "/rest/building_age_check", "POST", BodyKind::Form, OutputKind::Json, 40000, nullptr};
-inline constexpr ServiceDef bizActiveCheck{"bizActiveCheck", "/rest/biz_active_check", "POST", BodyKind::Form, OutputKind::Json, 40000, nullptr};
-inline constexpr ServiceDef bizCeoMatch{"bizCeoMatch", "/rest/biz_ceo_match", "POST", BodyKind::Form, OutputKind::Json, 40000, nullptr};
-inline constexpr ServiceDef partnerOnboardingCheck{"partnerOnboardingCheck", "/rest/pkg_partner_onboarding", "POST", BodyKind::Form, OutputKind::Json, 45000, nullptr};
-inline constexpr ServiceDef saleRegistryCheck{"saleRegistryCheck", "/rest/pkg_sale_registry_check", "POST", BodyKind::Form, OutputKind::Json, 45000, nullptr};
-inline constexpr ServiceDef requestDrivingLicenseValid{"requestDrivingLicenseValid", "/rest/req_driving_license_valid", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef publicPrice{"publicPrice", "/rest/public_price", "POST", BodyKind::Json, OutputKind::Json, 63000, nullptr};
 inline constexpr ServiceDef courtAuctionAddress{"courtAuctionAddress", "/rest/court_auction_address", "POST", BodyKind::Json, OutputKind::Json, 30000, nullptr};
 inline constexpr ServiceDef courtAuctionEstimate{"courtAuctionEstimate", "/rest/court_auction_estimate", "POST", BodyKind::Json, OutputKind::Json, 30000, nullptr};
@@ -271,6 +274,7 @@ inline constexpr ServiceDef courtAuctionCompare{"courtAuctionCompare", "/rest/co
 inline constexpr ServiceDef courtAuctionInvestment{"courtAuctionInvestment", "/rest/court_auction_investment", "POST", BodyKind::Json, OutputKind::Json, 30000, nullptr};
 inline constexpr ServiceDef courtAuctionMarketReport{"courtAuctionMarketReport", "/rest/court_auction_market_report", "POST", BodyKind::Json, OutputKind::Json, 85000, nullptr};
 inline constexpr ServiceDef geocode{"geocode", "/rest/geocode", "POST", BodyKind::Json, OutputKind::Json, 55000, nullptr};
+inline constexpr ServiceDef bizSearchPro{"bizSearchPro", "/rest/biz_search_pro", "POST", BodyKind::Json, OutputKind::Json, 33000, nullptr};
 inline constexpr ServiceDef bizSearchMarketing{"bizSearchMarketing", "/rest/biz_search_marketing", "POST", BodyKind::Json, OutputKind::Json, 33000, nullptr};
 inline constexpr ServiceDef bizSearchMobile{"bizSearchMobile", "/rest/biz_search_mobile", "POST", BodyKind::Json, OutputKind::Json, 33000, nullptr};
 inline constexpr ServiceDef bizSearchEmail{"bizSearchEmail", "/rest/biz_search_email", "POST", BodyKind::Json, OutputKind::Json, 33000, nullptr};
@@ -367,6 +371,7 @@ inline constexpr ServiceDef carMarketTrend{"carMarketTrend", "/rest/car_market_t
 inline constexpr ServiceDef aptSchool{"aptSchool", "/rest/apt_school", "POST", BodyKind::Json, OutputKind::Json, 100000, nullptr};
 inline constexpr ServiceDef commercialZone{"commercialZone", "/rest/commercial_zone", "POST", BodyKind::Json, OutputKind::Json, 130000, nullptr};
 inline constexpr ServiceDef auctionInsight{"auctionInsight", "/rest/auction_insight", "POST", BodyKind::Json, OutputKind::Json, 130000, nullptr};
+inline constexpr ServiceDef callApi{"callApi", "/rest/", "POST", BodyKind::Json, OutputKind::Auto, 120000, "apick_result"};
 inline constexpr ServiceDef requestNhisPremiumArrearsCheck{"requestNhisPremiumArrearsCheck", "/rest/req_nhis_premium_arrears_check", "POST", BodyKind::Json, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestVehicleStatusCheck{"requestVehicleStatusCheck", "/rest/req_vehicle_status_check", "POST", BodyKind::Json, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestVehicleCommercialCheck{"requestVehicleCommercialCheck", "/rest/req_vehicle_commercial_check", "POST", BodyKind::Json, OutputKind::Json, 35000, nullptr};
@@ -440,7 +445,6 @@ inline constexpr ServiceDef bizAreaCompare{"bizAreaCompare", "/rest/biz_area_com
 inline constexpr ServiceDef bizNewStoresCheck{"bizNewStoresCheck", "/rest/biz_new_stores_check", "POST", BodyKind::Json, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef tollFare{"tollFare", "/rest/toll_fare", "POST", BodyKind::Json, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef chargingStation{"chargingStation", "/rest/charging_station", "POST", BodyKind::Json, OutputKind::Json, 35000, nullptr};
-inline constexpr ServiceDef fuelPrice{"fuelPrice", "/rest/fuel_price", "POST", BodyKind::Json, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef corpOutlineLookup{"corpOutlineLookup", "/rest/corp_outline_lookup", "POST", BodyKind::Json, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef bizLicenseLookup{"bizLicenseLookup", "/rest/biz_license_lookup", "POST", BodyKind::Json, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef bidContractLookup{"bidContractLookup", "/rest/bid_contract_lookup", "POST", BodyKind::Json, OutputKind::Json, 35000, nullptr};
@@ -468,7 +472,22 @@ inline constexpr ServiceDef docStruct{"docStruct", "/rest/doc_struct", "POST", B
 inline constexpr ServiceDef transfer1won{"transfer1won", "/rest/transfer_1won", "POST", BodyKind::Form, OutputKind::Json, 65000, nullptr};
 inline constexpr ServiceDef accountRealname{"accountRealname", "/rest/account_realname", "POST", BodyKind::Form, OutputKind::Json, 65000, nullptr};
 inline constexpr ServiceDef bankCode{"bankCode", "/rest/bank_code", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
-inline constexpr ServiceDef cryptoMarket{"cryptoMarket", "/rest/crypto_market", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
+inline constexpr ServiceDef seominLoanProducts{"seominLoanProducts", "/rest/seomin_loan_products", "POST", BodyKind::Json, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef fundProducts{"fundProducts", "/rest/fund_products", "POST", BodyKind::Json, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef disclosureInfo{"disclosureInfo", "/rest/disclosure_info", "POST", BodyKind::Json, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef stockIssuance{"stockIssuance", "/rest/stock_issuance", "POST", BodyKind::Json, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef governanceDisclosure{"governanceDisclosure", "/rest/governance_disclosure", "POST", BodyKind::Json, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef marketOtherDisclosure{"marketOtherDisclosure", "/rest/market_other_disclosure", "POST", BodyKind::Json, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef retirementPensionProducts{"retirementPensionProducts", "/rest/retirement_pension_products", "POST", BodyKind::Json, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef variableInsuranceProducts{"variableInsuranceProducts", "/rest/variable_insurance_products", "POST", BodyKind::Json, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef marketStatistics{"marketStatistics", "/rest/market_statistics", "POST", BodyKind::Json, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef derivativeStatistics{"derivativeStatistics", "/rest/derivative_statistics", "POST", BodyKind::Json, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef tradeFxRate{"tradeFxRate", "/rest/trade_fx_rate", "POST", BodyKind::Json, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef rentLoanRate{"rentLoanRate", "/rest/rent_loan_rate", "POST", BodyKind::Json, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef rentLoanRateBySegment{"rentLoanRateBySegment", "/rest/rent_loan_rate_by_segment", "POST", BodyKind::Json, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef uLoanRate{"uLoanRate", "/rest/u_loan_rate", "POST", BodyKind::Json, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef mortgageSalesByRegion{"mortgageSalesByRegion", "/rest/mortgage_sales_by_region", "POST", BodyKind::Json, OutputKind::Json, 60000, nullptr};
+inline constexpr ServiceDef corpFinancialStatements{"corpFinancialStatements", "/rest/corp_financial_statements", "POST", BodyKind::Json, OutputKind::Json, 60000, nullptr};
 inline constexpr ServiceDef loanInterestRate{"loanInterestRate", "/rest/loan_interest_rate", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef intlInterestRate{"intlInterestRate", "/rest/intl_interest_rate", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef identiCard1{"identiCard1", "/rest/identi_card/1", "POST", BodyKind::Form, OutputKind::Json, 55000, nullptr};
@@ -575,12 +594,18 @@ inline constexpr ServiceDef requestShinhanBizCardLimit{"requestShinhanBizCardLim
 inline constexpr ServiceDef requestLottecardBizCardList{"requestLottecardBizCardList", "/rest/req_lottecard_biz_card_list", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestLottecardBizTransactionHistory{"requestLottecardBizTransactionHistory", "/rest/req_lottecard_biz_transaction_history", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestLottecardBizCardLimit{"requestLottecardBizCardLimit", "/rest/req_lottecard_biz_card_limit", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
+inline constexpr ServiceDef requestSamsungcardBizCardList{"requestSamsungcardBizCardList", "/rest/req_samsungcard_biz_card_list", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
+inline constexpr ServiceDef requestSamsungcardBizTransactionHistory{"requestSamsungcardBizTransactionHistory", "/rest/req_samsungcard_biz_transaction_history", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
+inline constexpr ServiceDef requestSamsungcardBizCardLimit{"requestSamsungcardBizCardLimit", "/rest/req_samsungcard_biz_card_limit", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestWooricardBizCardList{"requestWooricardBizCardList", "/rest/req_wooricard_biz_card_list", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestWooricardBizTransactionHistory{"requestWooricardBizTransactionHistory", "/rest/req_wooricard_biz_transaction_history", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestWooricardBizCardLimit{"requestWooricardBizCardLimit", "/rest/req_wooricard_biz_card_limit", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestNhcardBizCardList{"requestNhcardBizCardList", "/rest/req_nhcard_biz_card_list", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestNhcardBizTransactionHistory{"requestNhcardBizTransactionHistory", "/rest/req_nhcard_biz_transaction_history", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestNhcardBizCardLimit{"requestNhcardBizCardLimit", "/rest/req_nhcard_biz_card_limit", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
+inline constexpr ServiceDef requestHyundaicardBizCardList{"requestHyundaicardBizCardList", "/rest/req_hyundaicard_biz_card_list", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
+inline constexpr ServiceDef requestHyundaicardBizTransactionHistory{"requestHyundaicardBizTransactionHistory", "/rest/req_hyundaicard_biz_transaction_history", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
+inline constexpr ServiceDef requestHyundaicardBizCardLimit{"requestHyundaicardBizCardLimit", "/rest/req_hyundaicard_biz_card_limit", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestWooriBizAccountList{"requestWooriBizAccountList", "/rest/req_woori_biz_account_list", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestWooriBizTransactionHistory{"requestWooriBizTransactionHistory", "/rest/req_woori_biz_transaction_history", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef requestWooriBizAccountDetail{"requestWooriBizAccountDetail", "/rest/req_woori_biz_account_detail", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
@@ -714,6 +739,7 @@ inline constexpr ServiceDef ipHistory{"ipHistory", "/rest/ip_history", "POST", B
 inline constexpr ServiceDef urlHtml{"urlHtml", "/rest/url_html", "POST", BodyKind::Form, OutputKind::Json, 80000, nullptr};
 inline constexpr ServiceDef urlSimilarity{"urlSimilarity", "/rest/url_similarity", "POST", BodyKind::Form, OutputKind::Json, 80000, nullptr};
 inline constexpr ServiceDef googleLensSearch{"googleLensSearch", "/rest/google_lens_search", "POST", BodyKind::Form, OutputKind::Json, 40000, nullptr};
+inline constexpr ServiceDef crawlYoutube{"crawlYoutube", "/rest/crawl_youtube", "POST", BodyKind::Form, OutputKind::Json, 50000, nullptr};
 inline constexpr ServiceDef urlToMarkdown{"urlToMarkdown", "/rest/url_to_markdown", "POST", BodyKind::Form, OutputKind::Json, 90000, nullptr};
 inline constexpr ServiceDef webCaptureExtract{"webCaptureExtract", "/rest/web_capture_extract", "POST", BodyKind::Form, OutputKind::Json, 90000, nullptr};
 inline constexpr ServiceDef stt{"stt", "/rest/stt", "POST", BodyKind::Form, OutputKind::Json, 605000, nullptr};
@@ -744,10 +770,10 @@ inline constexpr ServiceDef faceDetection{"faceDetection", "/rest/face_detection
 inline constexpr ServiceDef kycVerify{"kycVerify", "/rest/kyc_verify", "POST", BodyKind::Form, OutputKind::Json, 95000, nullptr};
 inline constexpr ServiceDef llmModels{"llmModels", "/rest/llm/models", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef llmChat{"llmChat", "/rest/llm/chat", "POST", BodyKind::Form, OutputKind::Json, 620000, nullptr};
-inline constexpr ServiceDef llmSessions{"llmSessions", "/rest/llm/sessions/create", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
-inline constexpr ServiceDef textPronunciation{"textPronunciation", "/rest/llm/text_pronunciation", "POST", BodyKind::Form, OutputKind::Json, 140000, nullptr};
 inline constexpr ServiceDef imageBatchStatus{"imageBatchStatus", "/rest/image-generation/jobs/{job_id}", "GET", BodyKind::Form, OutputKind::Json, 35000, nullptr};
 inline constexpr ServiceDef imageBatchResult{"imageBatchResult", "/rest/image-generation/jobs/{job_id}/images/{index}", "GET", BodyKind::Form, OutputKind::Auto, 35000, "image_batch_result"};
+inline constexpr ServiceDef llmSessions{"llmSessions", "/rest/llm/sessions/create", "POST", BodyKind::Form, OutputKind::Json, 35000, nullptr};
+inline constexpr ServiceDef textPronunciation{"textPronunciation", "/rest/llm/text_pronunciation", "POST", BodyKind::Form, OutputKind::Json, 140000, nullptr};
 
 inline constexpr const ServiceDef* kAll[] = {
 	&businessDetails,
@@ -795,6 +821,8 @@ inline constexpr const ServiceDef* kAll[] = {
 	&courtAuctionPhotos,
 	&courtAuctionDocs,
 	&courtAuctionDocsStatus,
+	&courtAuctionAppraisal,
+	&courtAuctionAppraisalStatus,
 	&courtAuctionJob,
 	&courtAuctionJobFile,
 	&bidNotice,
@@ -805,6 +833,7 @@ inline constexpr const ServiceDef* kAll[] = {
 	&rtmsTrade,
 	&rtmsRent,
 	&registryDocVerify,
+	&registryPdfParse,
 	&corpFinance,
 	&buildingRegister,
 	&appReviews,
@@ -812,6 +841,22 @@ inline constexpr const ServiceDef* kAll[] = {
 	&exchangeRate,
 	&vehicleRecall,
 	&hipassUnpaid,
+	&buildingUseCheck,
+	&registryOwnerMatch,
+	&registrySecuredRights,
+	&registryRestrictions,
+	&jeonseRegistryCheck,
+	&debarredCheck,
+	&vehicleFloodCheck,
+	&vehicleRecallCheck,
+	&usedCarCheck,
+	&registryTrustCheck,
+	&registrySharedOwnership,
+	&buildingAgeCheck,
+	&bizActiveCheck,
+	&bizCeoMatch,
+	&partnerOnboardingCheck,
+	&saleRegistryCheck,
 	&vehicleTaxCalc,
 	&geoStandardize,
 	&geoBatchGeocode,
@@ -894,6 +939,7 @@ inline constexpr const ServiceDef* kAll[] = {
 	&requestNpsPaidCert,
 	&requestNpsContributionUnpaidCert,
 	&requestDrivingLicense,
+	&requestDrivingLicenseValid,
 	&requestHealthCheckup,
 	&requestCashReceiptDeduction,
 	&requestTaxReturnHistory,
@@ -909,8 +955,11 @@ inline constexpr const ServiceDef* kAll[] = {
 	&requestClosureCert,
 	&requestResidentRegistration,
 	&requestResidentRegistrationCho,
+	&requestGov24Bundle,
 	&requestVehicleRegisterDoc,
 	&requestNpsBundle,
+	&requestHometaxBundle,
+	&requestHometaxBizBundle,
 	&requestEfineLicenseInfo,
 	&requestEfinePenaltyPoints,
 	&requestEfineLicenseSuspension,
@@ -967,26 +1016,6 @@ inline constexpr const ServiceDef* kAll[] = {
 	&firecrawlDeepResearch,
 	&jinaReaderPost,
 	&jinaDeepSearch,
-	&courtAuctionAppraisal,
-	&courtAuctionAppraisalStatus,
-	&registryPdfParse,
-	&buildingUseCheck,
-	&registryOwnerMatch,
-	&registrySecuredRights,
-	&registryRestrictions,
-	&jeonseRegistryCheck,
-	&debarredCheck,
-	&vehicleFloodCheck,
-	&vehicleRecallCheck,
-	&usedCarCheck,
-	&registryTrustCheck,
-	&registrySharedOwnership,
-	&buildingAgeCheck,
-	&bizActiveCheck,
-	&bizCeoMatch,
-	&partnerOnboardingCheck,
-	&saleRegistryCheck,
-	&requestDrivingLicenseValid,
 	&publicPrice,
 	&courtAuctionAddress,
 	&courtAuctionEstimate,
@@ -1003,6 +1032,7 @@ inline constexpr const ServiceDef* kAll[] = {
 	&courtAuctionInvestment,
 	&courtAuctionMarketReport,
 	&geocode,
+	&bizSearchPro,
 	&bizSearchMarketing,
 	&bizSearchMobile,
 	&bizSearchEmail,
@@ -1099,6 +1129,7 @@ inline constexpr const ServiceDef* kAll[] = {
 	&aptSchool,
 	&commercialZone,
 	&auctionInsight,
+	&callApi,
 	&requestNhisPremiumArrearsCheck,
 	&requestVehicleStatusCheck,
 	&requestVehicleCommercialCheck,
@@ -1172,7 +1203,6 @@ inline constexpr const ServiceDef* kAll[] = {
 	&bizNewStoresCheck,
 	&tollFare,
 	&chargingStation,
-	&fuelPrice,
 	&corpOutlineLookup,
 	&bizLicenseLookup,
 	&bidContractLookup,
@@ -1200,7 +1230,22 @@ inline constexpr const ServiceDef* kAll[] = {
 	&transfer1won,
 	&accountRealname,
 	&bankCode,
-	&cryptoMarket,
+	&seominLoanProducts,
+	&fundProducts,
+	&disclosureInfo,
+	&stockIssuance,
+	&governanceDisclosure,
+	&marketOtherDisclosure,
+	&retirementPensionProducts,
+	&variableInsuranceProducts,
+	&marketStatistics,
+	&derivativeStatistics,
+	&tradeFxRate,
+	&rentLoanRate,
+	&rentLoanRateBySegment,
+	&uLoanRate,
+	&mortgageSalesByRegion,
+	&corpFinancialStatements,
 	&loanInterestRate,
 	&intlInterestRate,
 	&identiCard1,
@@ -1307,12 +1352,18 @@ inline constexpr const ServiceDef* kAll[] = {
 	&requestLottecardBizCardList,
 	&requestLottecardBizTransactionHistory,
 	&requestLottecardBizCardLimit,
+	&requestSamsungcardBizCardList,
+	&requestSamsungcardBizTransactionHistory,
+	&requestSamsungcardBizCardLimit,
 	&requestWooricardBizCardList,
 	&requestWooricardBizTransactionHistory,
 	&requestWooricardBizCardLimit,
 	&requestNhcardBizCardList,
 	&requestNhcardBizTransactionHistory,
 	&requestNhcardBizCardLimit,
+	&requestHyundaicardBizCardList,
+	&requestHyundaicardBizTransactionHistory,
+	&requestHyundaicardBizCardLimit,
 	&requestWooriBizAccountList,
 	&requestWooriBizTransactionHistory,
 	&requestWooriBizAccountDetail,
@@ -1446,6 +1497,7 @@ inline constexpr const ServiceDef* kAll[] = {
 	&urlHtml,
 	&urlSimilarity,
 	&googleLensSearch,
+	&crawlYoutube,
 	&urlToMarkdown,
 	&webCaptureExtract,
 	&stt,
@@ -1476,12 +1528,12 @@ inline constexpr const ServiceDef* kAll[] = {
 	&kycVerify,
 	&llmModels,
 	&llmChat,
-	&llmSessions,
-	&textPronunciation,
 	&imageBatchStatus,
-	&imageBatchResult
+	&imageBatchResult,
+	&llmSessions,
+	&textPronunciation
 };
-inline constexpr std::size_t kCount = 730;
+inline constexpr std::size_t kCount = 756;
 
 }  // namespace services
 }  // namespace apick
